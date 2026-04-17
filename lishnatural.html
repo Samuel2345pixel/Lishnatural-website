@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lish Naturals | Breathe Life Into Your Day</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <style>
+        :root { --lish-green: #82B541; --frost-blue: #F0F4F8; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--frost-blue); scroll-behavior: smooth; overflow-x: hidden; }
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px; height: 20px;
+            border: 2px solid var(--lish-green);
+            border-radius: 50%;
+            position: fixed; pointer-events: none;
+            transition: transform 0.1s ease; z-index: 9999;
+        }
+
+        /* Glassmorphism */
+        .glass-nav { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+        .glass-btn { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); }
+
+        /* Parallax Hero */
+        .hero-bg {
+            background: linear-gradient(rgba(0, 50, 100, 0.3), rgba(240, 244, 248, 1)), 
+                        url('https://images.unsplash.com/photo-1622597467836-f3285f2131b7?auto=format&fit=crop&q=80');
+            background-size: cover; background-attachment: fixed; background-position: center;
+        }
+
+        /* Carousel & Video Styling */
+        .swiper { width: 100%; padding: 50px 0; }
+        .swiper-slide { width: 300px; height: 400px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+        .video-container:hover video { transform: scale(1.05); }
+        video { transition: transform 0.8s ease; }
+        #juice-display { transition: opacity 0.4s ease-in-out, transform 0.4s ease; }
+    </style>
+</head>
+<body>
+
+    <div class="custom-cursor" id="cursor"></div>
+
+    <nav class="fixed top-0 w-full z-50 glass-nav px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-[#82B541] rounded-full flex items-center justify-center overflow-hidden">
+                <img src="images/logo.jpeg" alt="Lish Logo" onerror="this.src='https://via.placeholder.com/40/82B541/FFFFFF?text=L'" class="w-full h-full object-cover">
+            </div>
+            <span class="text-white font-bold tracking-tighter text-xl">LISH <span class="font-light text-gray-200">NATURALS</span></span>
+        </div>
+        <div class="hidden md:flex gap-8 text-white text-sm font-medium uppercase tracking-widest">
+            <a href="#menu" class="hover:text-green-300 transition">Menu</a>
+            <a href="#gallery" class="hover:text-green-300 transition">Gallery</a>
+            <a href="#" class="hover:text-green-300 transition">Custom Blend</a>
+        </div>
+    </nav>
+
+    <header class="hero-bg h-screen flex items-center justify-center text-center px-4">
+        <div class="max-w-4xl flex flex-col items-center">
+            <img src="logo.png" alt="Lish Logo" onerror="this.style.display='none'" class="w-32 mb-6 drop-shadow-2xl">
+            <h1 class="serif text-6xl md:text-8xl text-white mb-8 drop-shadow-lg leading-tight">Breathe Life <br>Into Your Day.</h1>
+            <button class="glass-btn text-white px-10 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-green-700 transition-all transform hover:scale-105">
+                Shop the Cold Collection
+            </button>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border-b-4 border-[#82B541] hover:shadow-xl transition">
+                <span class="text-4xl">❄️</span>
+                <h3 class="font-bold mt-4 text-lg">Cold-Pressed to Order</h3>
+                <p class="text-gray-500 text-sm mt-2">Maximum nutrients, zero heat degradation.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border-b-4 border-[#82B541] hover:shadow-xl transition">
+                <span class="text-4xl">🌿</span>
+                <h3 class="font-bold mt-4 text-lg">Zero Preservatives</h3>
+                <p class="text-gray-500 text-sm mt-2">100% Raw, organic, and locally sourced.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border-b-4 border-[#82B541] hover:shadow-xl transition">
+                <span class="text-4xl">📦</span>
+                <h3 class="font-bold mt-4 text-lg">Cold on Arrival</h3>
+                <p class="text-gray-500 text-sm mt-2">Insulated delivery to keep that frost feel.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border-b-4 border-green-800 hover:shadow-xl transition">
+                <span class="text-4xl">✨</span>
+                <h3 class="font-bold mt-4 text-lg">Aidan Fruit Power</h3>
+                <p class="text-gray-500 text-sm mt-2">The medicinal "secret" in our bottles.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="bg-white py-24 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-4">
+                <h2 class="serif text-5xl mb-12 text-gray-800">The Cold Menu</h2>
+                <div class="menu-item group flex justify-between items-center p-6 border-b cursor-pointer hover:bg-[#F0F4F8] transition" onmouseover="changeJuice('pine-ginger')">
+                    <span class="text-2xl font-semibold group-hover:text-[#82B541]">Pine Ginger</span>
+                    <span class="bg-[#82B541] text-white text-xs px-4 py-1.5 rounded-full font-bold">350ml / 250ml</span>
+                </div>
+                <div class="menu-item group flex justify-between items-center p-6 border-b cursor-pointer hover:bg-[#F0F4F8] transition" onmouseover="changeJuice('mint-pine')">
+                    <span class="text-2xl font-semibold group-hover:text-[#82B541]">Mint Pine</span>
+                    <span class="bg-[#82B541] text-white text-xs px-4 py-1.5 rounded-full font-bold">350ml / 250ml</span>
+                </div>
+                <div class="menu-item group flex justify-between items-center p-6 border-b cursor-pointer hover:bg-[#F0F4F8] transition" onmouseover="changeJuice('watermelon')">
+                    <span class="text-2xl font-semibold group-hover:text-[#82B541]">Pure Watermelon</span>
+                    <span class="bg-[#82B541] text-white text-xs px-4 py-1.5 rounded-full font-bold">350ml / 250ml</span>
+                </div>
+            </div>
+            <div class="relative flex justify-center h-[600px] bg-[#F0F4F8] rounded-3xl overflow-hidden">
+                <img id="juice-display" src="images/botle2.jpeg" class="h-full object-contain p-12 drop-shadow-2xl" alt="Juice Bottle">
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-20 bg-[#F0F4F8]">
+        <div class="max-w-7xl mx-auto px-6 text-center mb-10">
+            <h2 class="serif text-4xl text-gray-800">Freshly pressed. Always chilled</h2>
+            <p class="text-gray-500 mt-2">Refreshing moments captured #LishNaturals</p>
+        </div>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="images/lish2.jpeg" class="w-full h-full object-cover" alt="Lish Story"></div>
+                <div class="swiper-slide"><img src="images/botle.jpeg"text=Lish+Story+2" class="w-full h-full object-cover"></div>
+                <div class="swiper-slide"><img src="images/botle2.jpeg"text=Lish+Story+3" class="w-full h-full object-cover"></div>
+                <div class="swiper-slide"><img src="images/lish2.jpeg"text=Lish+Story+4" class="w-full h-full object-cover"></div>
+                <div class="swiper-slide"><img src="images/botle.jpeg"text=Lish+Story+5" class="w-full h-full object-cover"></div>
+                <div class="swiper-slide"><img src="images/botle2.jpeg"text=Lish+Story+6" class="w-full h-full object-cover"></div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+   <section class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div class="video-container relative h-[500px] rounded-3xl overflow-hidden shadow-2xl bg-black group">
+                <video controls poster="https://via.placeholder.com/800x500?text=Watch+Our+Process" class="w-full h-full object-cover">
+                    <source src="video/v3.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="absolute top-6 left-6 pointer-events-none">
+                    <h3 class="serif text-2xl text-white drop-shadow-md">The Process</h3>
+                </div>
+            </div>
+
+            <div class="video-container relative h-[500px] rounded-3xl overflow-hidden shadow-2xl bg-black group">
+                <video controls poster="https://via.placeholder.com/800x500?text=Watch+The+Lish+Vibe" class="w-full h-full object-cover">
+                    <source src="video/v1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="absolute top-6 left-6 pointer-events-none">
+                    <h3 class="serif text-2xl text-white drop-shadow-md">The Lifestyle</h3>
+                </div>
+            </div>
+
+        </div>
+        <p class="text-center text-gray-400 text-sm mt-6 italic underline">Tap the play button to experience the sound of Lish.</p>
+    </section>
+
+    <footer class="bg-white border-t pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="space-y-4">
+                    <img src="logo.jpeg" alt="Lish Logo" onerror="this.src='https://via.placeholder.com/60/82B541/FFFFFF?text=L'" class="w-16">
+                    <p class="text-gray-500 text-sm leading-relaxed">Premium wellness beverages infused with the power of nature. Based in Accra, serving freshness daily.</p>
+                </div>
+                <div>
+    <h4 class="font-bold mb-6 text-gray-800 uppercase text-xs tracking-widest">Follow The Vibe</h4>
+    <div class="flex gap-4">
+        <a href="https://www.instagram.com/lish_ghana" target="_blank" class="w-10 h-10 bg-[#F0F4F8] rounded-full flex items-center justify-center text-gray-600 hover:bg-[#82B541] hover:text-white transition shadow-sm">
+            <i class="fa-brands fa-instagram text-lg"></i>
+        </a>
+        
+         <a href="#" target="_blank" class="w-10 h-10 bg-[#F0F4F8] rounded-full flex items-center justify-center text-gray-600 hover:bg-[#82B541] hover:text-white transition shadow-sm">
+            <i class="fa-brands fa-x-twitter text-lg"></i>
+        </a>
+
+       <!--  <a href="#" target="_blank" class="w-10 h-10 bg-[#F0F4F8] rounded-full flex items-center justify-center text-gray-600 hover:bg-[#82B541] hover:text-white transition shadow-sm">
+            <i class="fa-brands fa-tiktok text-lg"></i>
+        </a> -->
+    </div>
+</div>
+<div>
+    <h4 class="font-bold mb-6 text-gray-800 uppercase text-xs tracking-widest">Contact Info</h4>
+    <ul class="space-y-4 text-gray-500 text-sm">
+        <li class="flex items-center gap-3">
+            <i class="fa-solid fa-phone text-[#82B541]"></i>
+            <a href="tel:0536164160" class="hover:text-[#82B541] transition">053 616 4160</a>
+        </li>
+        <li class="flex items-center gap-3">
+            <i class="fa-solid fa-envelope text-[#82B541]"></i>
+            <a href="mailto:hello@lishnaturals.com" class="hover:text-[#82B541] transition">hello@lishnaturals.com</a>
+        </li>
+        <li class="flex items-center gap-3">
+            <i class="fa-solid fa-location-dot text-[#82B541]"></i>
+            <span>Accra, Ghana</span>
+        </li>
+    </ul>
+</div>
+
+<div>
+    <h4 class="font-bold mb-6 text-gray-800 uppercase text-xs tracking-widest">Follow The Vibe</h4>
+    <div class="flex gap-4">
+        <a href="https://www.instagram.com/lish_ghana" target="_blank" class="w-10 h-10 bg-[#F0F4F8] rounded-full flex items-center justify-center text-gray-600 hover:bg-[#82B541] hover:text-white transition shadow-sm">
+            <i class="fa-brands fa-instagram text-lg"></i>
+        </a>
+        <a href="#" target="_blank" class="w-10 h-10 bg-[#F0F4F8] rounded-full flex items-center justify-center text-gray-600 hover:bg-[#82B541] hover:text-white transition shadow-sm">
+            <i class="fa-brands fa-x-twitter text-lg"></i>
+        </a>
+        <a href="#" target="_blank" class="w-10 h-10 bg-[#F0F4F8] rounded-full flex items-center justify-center text-gray-600 hover:bg-[#82B541] hover:text-white transition shadow-sm">
+            <i class="fa-brands fa-tiktok text-lg"></i>
+        </a>
+    </div>
+</div>
+        <!-- <h4 class="font-bold mb-6 text-gray-800 uppercase text-xs tracking-widest">Contact Info</h4>
+                    <ul class="space-y-3 text-gray-500 text-sm">
+                        <li> 053 616 4160</li>
+                        <li>hello@lishnaturals.com</li>
+                        <li> Accra, Ghana</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-gray-800 uppercase text-xs tracking-widest">Follow The Vibe</h4>
+                    <div class="flex gap-4">
+                        <i class="fa-brands fa-instagram"></i>
+                       <!--  <a href="#" class="w-10 h-10 bg-[#F0F4F8] rounded-full flex items-center justify-center hover:bg-[#82B541] hover:text-white transition font-bold text-xs">TK</a> -->
+                      <!--  <i class="fa-brands fa-x-twitter"></i>
+                    </div>
+                </div>
+            </div> -->
+            <!-- <div class="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400">  -->
+                <p>© 2026 www.youtube.com/@kingcrossCodes
+
+. All rights reserved.</p>
+                <p class="italic">"We Cater For All Occasions"</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-8 right-8 flex flex-col items-center gap-2 group z-50">
+        <div class="w-20 h-20 bg-white p-2 rounded-xl shadow-2xl border group-hover:scale-110 transition">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.instagram.com/lish_ghana?igsh=dHdsOWV4eng4OWZm" alt="Instagram QR">
+        </div>
+        <span class="text-[10px] font-bold uppercase tracking-widest bg-[#82B541] text-white px-3 py-1 rounded shadow-md">Scan to Follow</span>
+    </div>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Juice Menu Interaction
+        function changeJuice(type) {
+            const display = document.getElementById('juice-display');
+            display.style.opacity = '0';
+            setTimeout(() => {
+                display.src = `https://via.placeholder.com/400x600/F0F4F8/82B541?text=${type}`; 
+                display.style.opacity = '1';
+            }, 300);
+        }
+
+        // Initialize Carousel
+        var swiper = new Swiper(".mySwiper", {
+            effect: "coverflow",
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: "auto",
+            loop: true,
+            autoplay: { delay: 3000 },
+            coverflowEffect: { rotate: 30, stretch: 0, depth: 100, modifier: 1, slideShadows: true },
+            pagination: { el: ".swiper-pagination" },
+        });
+    </script>
+</body>
+</html>
